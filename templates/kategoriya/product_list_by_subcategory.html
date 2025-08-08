@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<h2>{{ subcategory.category_name }} → Mahsulotlar</h2>
+
+<a href="{% url 'subcategory-list' subcategory.owner.id %}" style="color: purple;">← Orqaga</a>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px;">
+    {% for mahsulot in mahsulotlar %}
+        <div style="width: 200px; border: 1px solid #ccc; padding: 10px; border-radius: 10px;">
+
+            {% with mahsulot.images.first as rasm %}
+                {% if rasm %}
+                    <img src="{{ rasm.image.url }}" alt="rasm" style="width: 100%; height: 150px; object-fit: cover;">
+                {% else %}
+                    <p>Rasm yo‘q</p>
+                {% endif %}
+            {% endwith %}
+
+            <h3>{{ mahsulot.name }}</h3>
+            <p>{{ mahsulot.price }} so'm</p>
+            <button style="background-color: purple; color: white; padding: 5px 10px; border-radius: 5px;">Savatga qo‘shish</button>
+        </div>
+    {% empty %}
+        <p>Bu yerda hech qanday mahsulot yo‘q.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

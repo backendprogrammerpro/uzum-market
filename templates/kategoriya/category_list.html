@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Asosiy Kategoriyalar</h2>
+<ul>
+    {% for kategoriya in kategoriyalar %}
+        <li>
+            <a href="{% url 'subcategory-list' kategoriya.id %}">
+                {{ kategoriya.category_name }}
+            </a>
+        </li>
+    {% endfor %}
+</ul>
+{% endblock %}

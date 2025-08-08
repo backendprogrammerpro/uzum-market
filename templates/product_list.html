@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Mahsulotlar</h2>
+
+<div class="product-container">
+    {% for product in products %}
+        <div class="product-card">
+            <div class="product-images">
+                <img src="{{ product.image1.url }}" alt="{{ product.name }}">
+                <div class="image-slider">
+                    {% if product.image2 %}
+                        <img src="{{ product.image2.url }}" alt="Qo‘shimcha rasm">
+                    {% endif %}
+                    {% if product.image3 %}
+                        <img src="{{ product.image3.url }}" alt="Qo‘shimcha rasm">
+                    {% endif %}
+                </div>
+            </div>
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.price|floatformat:0 }} so'm</p>
+            <form method="post" action="{% url 'add-to-cart' product.id %}">
+                {% csrf_token %}
+                <button type="submit">🛒 Savatga qo‘shish</button>
+            </form>
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}
+
+
+
+

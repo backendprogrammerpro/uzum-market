@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Kategoriyalar</h2>
+    <ul>
+        {% for kategoriya in kategoriyalar %}
+            <li>{{ kategoriya.category_name }}</li>
+        {% empty %}
+            <li>Hozircha kategoriya mavjud emas</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

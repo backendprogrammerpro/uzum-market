@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ parent.category_name }} → Subkategoriyalar</h2>
+<ul>
+    {% for sub in subkategoriyalar %}
+        <li>
+            <a href="{% url 'subcategory-products' sub.id %}">
+                {{ sub.category_name }}
+            </a>
+        </li>
+    {% empty %}
+        <li>Subkategoriya mavjud emas</li>
+    {% endfor %}
+</ul>
+{% endblock %}
